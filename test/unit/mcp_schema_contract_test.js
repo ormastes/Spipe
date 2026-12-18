@@ -11,7 +11,22 @@ test("MCP owner, plugin and native fixture expose object schemas with both stric
   const { independentAdmissionFields, fallbackAdmissionFields } = await import(pathToFileURL(resolve(root,"src/review/contract.js")));
   const fixture = JSON.parse(readFileSync(resolve(root,"src/spipe_mcp/tools_list_fixture.json"),"utf8"));
   assert.equal(new Set(tools.map(tool => tool.name)).size, tools.length);
-  for (const tool of tools) assert.equal(tool.inputSchema.type,"object",tool.name);
+  function assertArrayItems(node, path) {
+    if (Array.isArray(node)) {
+      node.forEach((child, index) => assertArrayItems(child, `${path}[${index}]`));
+      return;
+    }
+    if (node && typeof node === "object") {
+      if (node.type === "array") {
+        assert.ok(node.items && typeof node.items === "object" && !Array.isArray(node.items), `${path}: array schema missing items`);
+      }
+      for (const [key, value] of Object.entries(node)) assertArrayItems(value, `${path}.${key}`);
+    }
+  }
+  for (const tool of tools) {
+    assert.equal(tool.inputSchema.type,"object",tool.name);
+    assertArrayItems(tool.inputSchema, tool.name);
+  }
   const schemas = list => list.map(({name,inputSchema}) => ({name,inputSchema}));
   assert.deepEqual(schemas(pluginTools),schemas(tools));
   assert.deepEqual(schemas(fixture.tools),schemas(tools));
