@@ -59,13 +59,25 @@ runtime can also report 127 when an existing file cannot be executed.
 If you see 127, check the host's execute permissions and diagnostics.
 
 `node --test test/unit/artifact_dispatch_test.js` covers Node delegation.
-For native transport qualification, set `SPIPE_NATIVE_CLI` to the absolute
-path of the admitted submodule executable compiled from `src/spipe_cli/main.spl`.
-Run `node --test test/integration/native_artifact_dispatch_test.js` from
-the module root and require three passes with zero skips. This Node harness
-launches that executable directly and uses Node as a host probe in a temporary
-workspace. It checks the transport only. It does not exercise the host ledger
-or qualify the Simple parity suite.
+
+For native transport qualification, use the trusted admission receipt for
+the submodule executable compiled from `src/spipe_cli/main.spl`. Check the
+source revision and target in that receipt. Keep the binary immutable during
+the run. From the module root in PowerShell, substitute both receipt values.
+
+```powershell
+$env:SPIPE_NATIVE_CLI = '<absolute path to the admitted submodule spipe.exe>'
+$env:SPIPE_NATIVE_CLI_SHA256 = '<64 hexadecimal characters from the trusted receipt>'
+node --test test/integration/native_artifact_dispatch_test.js
+```
+
+Require three passes and zero skips. Missing inputs, a digest mismatch or
+an unexpected executable header fail before launch. Header checks cover
+Windows PE, Linux ELF and macOS Mach-O. The harness trusts the supplied digest,
+so computing it from an unverified candidate defeats the admission check.
+This Node harness launches the executable directly and uses Node as a host
+probe in a temporary workspace. It does not exercise the host ledger or
+qualify the Simple parity suite.
 
 ### Runtime requirements (Simple build)
 
