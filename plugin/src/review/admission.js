@@ -6,6 +6,7 @@ import {
 const COMMIT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/;
+const UNSAFE_CHECK_CONTEXT = /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}\p{Bidi_Control}]/u;
 const MAX_TTL_MS = 86_400_000;
 const modes = new Set(["independent_verifier", "owner_attested_fallback"]);
 
@@ -28,7 +29,10 @@ function validateSelector(input) {
 
 function validateChecks(checks) {
   if (!Array.isArray(checks) || checks.length === 0) throw new Error("required_checks must be a non-empty array");
-  if (checks.some((check) => typeof check !== "string" || !SAFE_ID.test(check))) throw new Error("required_checks must contain safe check identities");
+  // Provider contexts are exact display strings and can contain spaces and punctuation.
+  if (checks.some((check) => typeof check !== "string" || check.trim() === "" || UNSAFE_CHECK_CONTEXT.test(check))) {
+    throw new Error("required_checks must contain safe check identities");
+  }
   if (new Set(checks).size !== checks.length) throw new Error("required_checks must be unique");
 }
 
