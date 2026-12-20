@@ -92,6 +92,41 @@ test("admission uses the pinned broker result for exact head, checks, and audit"
   assert.throws(() => validateReviewAdmission(receipt(), { ...authority(), resolveAndVerify: () => ({ ...authority().resolveAndVerify(), review_receipt_sha256: "d".repeat(64) }) }, now), /review_receipt_sha256/);
 });
 
+test("read-only requests preserve exact GitHub required-check contexts", () => {
+  const contexts = ["Code Idiom & Structural Ratchet Gates", "SPipe Self Review Admission"];
+  const input = request({ pull_request_number: 42, required_checks: contexts });
+  const result = callTool(root, "spipe_review_request_create", input);
+  assert.deepEqual(callPluginTool(root, "spipe_review_request_create", input), result);
+  const planned = JSON.parse(result.content[0].text);
+  assert.deepEqual(planned.request.required_checks, contexts);
+  assert.equal(planned.required_checks_sha256, checksDigest(contexts));
+  assert.equal(planned.mutation, "none");
+  assert.equal(planned.external_authority_required, true);
+
+  const formatted = [contexts[0].replace(" & ", "  & "), contexts[1]];
+  const next = createReviewRequest(request({ required_checks: formatted }));
+  assert.deepEqual(next.request.required_checks, formatted);
+  assert.notEqual(next.required_checks_sha256, planned.required_checks_sha256);
+
+  const reviewed = receipt({ required_checks: contexts });
+  assert.deepEqual(validateReviewAdmission(reviewed, authority(reviewed), now).required_checks, contexts);
+  assert.throws(() => validateReviewAdmission(reviewed, authority(receipt({ required_checks: formatted })), now),
+    /required checks do not match/);
+});
+
+test("required-check contexts reject duplicates, blank names and unsafe controls", () => {
+  const label = "SPipe Self Review Admission";
+  for (const invalid of [null, "", "  ", label + "\t", label + "\r\n", label + "\0", label + "\x7f",
+    label + "\u0085", label + "\u2028", label + "\u2029", label + "\u202e", label + "\ud800"]) {
+    assert.throws(() => createReviewRequest(request({ required_checks: [invalid] })), /safe check identities/);
+  }
+  assert.throws(() => createReviewRequest(request({ required_checks: [label, label] })), /must be unique/);
+  const reviewed = receipt({ required_checks: [label] });
+  assert.throws(() => validateReviewAdmission(reviewed, authority(receipt({ required_checks: [label + "\n"] })), now),
+    /safe check identities/);
+  assert.throws(() => createReviewRequest(request({ request_id: "review request", required_checks: [label] })), /safe identifier/);
+});
+
 test("admission is closed, time-bounded, and blocks high findings on PASS", () => {
   assert.throws(() => validateReviewAdmission(receipt({ expires_at: "2026-08-26T11:30:00.000Z" }), authority(), now), /expired/);
   assert.throws(() => validateReviewAdmission(receipt({ issued_at: "2026-08-26T12:30:00.000Z" }), authority(), now), /not yet valid/);
