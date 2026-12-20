@@ -59,7 +59,13 @@ runtime can also report 127 when an existing file cannot be executed.
 If you see 127, check the host's execute permissions and diagnostics.
 
 `node --test test/unit/artifact_dispatch_test.js` covers Node delegation.
-Native launch behavior still needs verification with a compiled Simple CLI.
+For native transport qualification, set `SPIPE_NATIVE_CLI` to the absolute
+path of the admitted submodule executable compiled from `src/spipe_cli/main.spl`.
+Run `node --test test/integration/native_artifact_dispatch_test.js` from
+the module root and require three passes with zero skips. This Node harness
+launches that executable directly and uses Node as a host probe in a temporary
+workspace. It checks the transport only. It does not exercise the host ledger
+or qualify the Simple parity suite.
 
 ### Runtime requirements (Simple build)
 
