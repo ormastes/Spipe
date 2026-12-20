@@ -16,20 +16,7 @@ if [ "${SPIPE_NATIVE_CLI+x}${SPIPE_NATIVE_CLI_SHA256+x}" ]; then
     exit "$native_status"
   }
   printf '%s\n' "$native_output"
-  if ! printf '%s\n' "$native_output" | awk '
-    BEGIN {
-      expected["tests"] = expected["pass"] = 3
-      expected["fail"] = expected["cancelled"] = expected["skipped"] = expected["todo"] = 0
-    }
-    /^# (tests|pass|fail|cancelled|skipped|todo) [0-9]+$/ {
-      seen[$2]++
-      if ($3 != expected[$2]) wrong = 1
-    }
-    END {
-      for (name in expected) if (seen[name] != 1) wrong = 1
-      exit wrong
-    }
-  '; then
+  if ! printf '%s\n' "$native_output" | awk -f scripts/check-native-artifact-tap.awk; then
     echo "spipe_native_artifact_dispatch=fail (expected three passes and zero skips)" >&2
     exit 1
   fi
@@ -172,6 +159,7 @@ node --check scripts/project-self-review-guidance.js >/dev/null
 node scripts/project-self-review-guidance.js --check >/dev/null
 node --test test/unit/plugin_guide_packaging_test.js
 node --test test/unit/artifact_dispatch_test.js
+sh test/unit/native_artifact_tap_test.sh
 canonical_version="$(node cli/spipe.js --version)"
 if git -C ../.. rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   git -C ../.. ls-files --stage examples/spipe | grep -q '^100'
