@@ -38,6 +38,29 @@ such as `.spipe/doc`, `.spipe/spipe_project`, `.spipe/spipe`, and
 When installed as an npm-style package, the binaries are `spipe` and
 `spipe-mcp`.
 
+### Host artifact commands
+
+For `spipe artifact init`, `ensure`, or `settle`, set `SPIPE_ARTIFACT_HOST` to
+the absolute path of a trusted executable compiled from the Simple host's
+`src/app/spipe/main.spl`. On Windows use a drive-qualified `.exe` path.
+The host must support the requested operation. Run from the intended host
+workspace. The host owns all ledger access and initialization.
+
+The Node and Simple CLIs forward `artifact` and the remaining arguments
+unchanged, inherit the working directory and standard streams, and return
+the host's exit status. The child receives no `SPIPE_ARTIFACT_HOST` so a
+route back to the dispatcher cannot recurse. There is no host discovery or
+automatic build.
+
+Unknown artifact operations exit 2. An unset or malformed host path and
+launch errors detected by the dispatcher exit 3. The dispatcher passes
+through all numeric child exit statuses, including 127. On Unix the Simple
+runtime can also report 127 when an existing file cannot be executed.
+If you see 127, check the host's execute permissions and diagnostics.
+
+`node --test test/unit/artifact_dispatch_test.js` covers Node delegation.
+Native launch behavior still needs verification with a compiled Simple CLI.
+
 ### Runtime requirements (Simple build)
 
 Stage 1 of the Simple-language migration ports the executable surfaces to
@@ -46,8 +69,8 @@ Simple:
 - `bin/spipe` / `bin/spipe.cmd` run `src/spipe_cli/main.spl`, porting the core
   subcommands (`info`, `experts`, `link-plan`, `doc-root`, `doc-link`,
   `doctor`, `skill`, `fine-tune-guide`, `fine-tune-model-guide`,
-  `fine-tune-template`) with byte-identical stdout. Any other subcommand
-  (release/review planning, remaining fine-tune family) exits 3 with a pointer
+  `fine-tune-template`) with byte-identical stdout. Unported subcommands
+  (release/review planning, remaining fine-tune family) exit 3 with a pointer
   to the Node CLI.
 - `bin/spipe-mcp` / `bin/spipe-mcp.cmd` run `src/spipe_mcp/main.spl`, an
   MCP stdio server with the same tool advertisement as `mcp/server.js`; the

@@ -137,6 +137,7 @@ node --check mcp/server.js >/dev/null
 node --check scripts/project-self-review-guidance.js >/dev/null
 node scripts/project-self-review-guidance.js --check >/dev/null
 node --test test/unit/plugin_guide_packaging_test.js
+node --test test/unit/artifact_dispatch_test.js
 canonical_version="$(node cli/spipe.js --version)"
 if git -C ../.. rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   git -C ../.. ls-files --stage examples/spipe | grep -q '^100'

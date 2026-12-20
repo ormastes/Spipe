@@ -4,12 +4,14 @@
 # stdout: info, experts, link-plan, doc-root, doc-link, doctor, skill,
 # fine-tune-guide, fine-tune-model-guide, fine-tune-template.
 #
-# Everything else (the release-*/review-*/self-review-* planning family and the
-# remaining fine-tune-* commands) is still provided by the Node build; those
+# Artifact commands delegate directly to the explicitly configured host CLI.
+# The release-*/review-*/self-review-* planning family and the
+# remaining fine-tune-* commands are still provided by the Node build; those
 # subcommands fail closed here with exit 3 and a pointer to the Node CLI, so a
 # scripted caller never silently gets different behavior from the Simple build.
 
-use std.io_runtime.{get_args, dir_create_all}
+use std.io_runtime.{get_args, dir_create_all, env_get, env_remove_process, env_set_process, file_exists}
+use std.nogc_sync_mut.io.process_ops.{process_run_inherit}
 use std.nogc_sync_mut.io.stderr_ops.{stderr_write, stderr_flush}
 use .core
 
@@ -21,6 +23,7 @@ fn sp_print_usage():
     sp_out_line("Usage: spipe <command> [args] (Simple build, stage 1)")
     sp_out_line("Ported: info, experts, link-plan, doc-root, doc-link, doctor, skill,")
     sp_out_line("        fine-tune-guide, fine-tune-model-guide, fine-tune-template")
+    sp_out_line("Host: artifact init|ensure|settle [args] via SPIPE_ARTIFACT_HOST")
     sp_out_line("All other commands: not yet ported in Simple build; use: node cli/spipe.js <args>")
 
 # --- Ported commands ---
@@ -195,6 +198,41 @@ fn sp_arg_at(args: [text], index: i64) -> text:
         return args[index]
     ""
 
+fn sp_artifact_host_path(path: text) -> bool:
+    if not sp_is_windows():
+        return path.starts_with("/")
+    if path.len() < 4 or not path.to_lower().ends_with(".exe"):
+        return false
+    if not "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".contains(path[0:1]):
+        return false
+    path[1:3] == ":/" or path[1:3] == ":\\"
+
+fn sp_cmd_artifact(args: [text]) -> i64:
+    val sub = sp_arg_at(args, 0)
+    if sub != "init" and sub != "ensure" and sub != "settle":
+        sp_err_line("Usage: spipe artifact init|ensure|settle [args]")
+        return 2
+    val key = "SPIPE_ARTIFACT_HOST"
+    val host = env_get(key)
+    if not sp_artifact_host_path(host):
+        sp_err_line("spipe: set SPIPE_ARTIFACT_HOST to the absolute path of the compiled host SPipe CLI")
+        return 3
+    if not file_exists(host):
+        sp_err_line("spipe: cannot start SPIPE_ARTIFACT_HOST: " + host)
+        return 3
+    # The foreground facade inherits this single-threaded CLI's environment.
+    # Hide the route for one hop to prevent recursive dispatcher calls.
+    if not env_remove_process(key):
+        sp_err_line("spipe: cannot clear SPIPE_ARTIFACT_HOST for delegation")
+        return 3
+    val code = process_run_inherit(host, ["artifact"] + args)
+    if not env_set_process(key, host):
+        sp_err_line("spipe: cannot restore SPIPE_ARTIFACT_HOST")
+    if code < 0:
+        sp_err_line("spipe: cannot start SPIPE_ARTIFACT_HOST: " + host)
+        return 3
+    code
+
 fn main():
     val root = sp_module_root()
     val args = get_args()
@@ -215,6 +253,8 @@ fn main():
         sp_out_line(sp_version(root))
         exit(0)
 
+    if command == "artifact":
+        exit(sp_cmd_artifact(rest))
     if sp_is_unported(command):
         sp_not_ported(command, rest)
 
