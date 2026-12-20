@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/ormastes/simple/release/1.0.0/assets/brand/simple-iceman.svg" width="72" alt="Simple"></p>
+
 # SPipe
 
 SPipe is a portable LLM-process module for Simple projects: pipeline commands, testing skills, templates, expert directories, setup scripts, a CLI and an MCP server that can be mounted into a host repository.
