@@ -23,6 +23,16 @@ node mcp/server.js              # MCP server over stdio
 
 Installed as an npm package (`@simple-lang/spipe`), the binaries are `spipe` and `spipe-mcp`. Host-repo setup scripts: `scripts/setup-spipe-links.sh`, `scripts/setup-spipe-links.ps1`, `scripts/setup-spipe-workspace.mjs`.
 
+## Host setup
+
+From a host repository with SPipe mounted at `.spipe/spipe`:
+
+```sh
+sh .spipe/spipe/scripts/setup-spipe-links.sh
+```
+
+For a per-user workspace and shared common checkout, plan first with `node scripts/setup-spipe-workspace.mjs init --interactive --dry-run`, then re-run with `--apply`; `scripts/install-spipe.mjs` installs or updates the common checkout the same way. Ownership and discovery rules: `doc/00_llm_process/knowledge/index.md`; intranet mirrors: `docs/INTRANET_MIRROR_AND_DISCOVERY.md`.
+
 ## Layout
 
 | Path | Contents |
