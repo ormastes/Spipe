@@ -4,6 +4,40 @@ set -eu
 ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
+if [ "${SPIPE_NATIVE_CLI+x}${SPIPE_NATIVE_CLI_SHA256+x}" ]; then
+  if [ -z "${SPIPE_NATIVE_CLI:-}" ] || [ -z "${SPIPE_NATIVE_CLI_SHA256:-}" ]; then
+    echo "spipe_native_artifact_dispatch=fail (set both SPIPE_NATIVE_CLI and SPIPE_NATIVE_CLI_SHA256)" >&2
+    exit 2
+  fi
+  native_output=$(node --test --test-reporter=tap test/integration/native_artifact_dispatch_test.js 2>&1) || {
+    native_status=$?
+    printf '%s\n' "$native_output" >&2
+    echo "spipe_native_artifact_dispatch=fail" >&2
+    exit "$native_status"
+  }
+  printf '%s\n' "$native_output"
+  if ! printf '%s\n' "$native_output" | awk '
+    BEGIN {
+      expected["tests"] = expected["pass"] = 3
+      expected["fail"] = expected["cancelled"] = expected["skipped"] = expected["todo"] = 0
+    }
+    /^# (tests|pass|fail|cancelled|skipped|todo) [0-9]+$/ {
+      seen[$2]++
+      if ($3 != expected[$2]) wrong = 1
+    }
+    END {
+      for (name in expected) if (seen[name] != 1) wrong = 1
+      exit wrong
+    }
+  '; then
+    echo "spipe_native_artifact_dispatch=fail (expected three passes and zero skips)" >&2
+    exit 1
+  fi
+  echo "spipe_native_artifact_dispatch=pass"
+else
+  echo "spipe_native_artifact_dispatch=skip (native inputs unset)"
+fi
+
 required_paths="
 README.md
 LICENSE

@@ -53,9 +53,16 @@ the run. From the module root in PowerShell, substitute both receipt values.
 ```powershell
 $env:SPIPE_NATIVE_CLI = '<absolute path to the admitted submodule spipe.exe>'
 $env:SPIPE_NATIVE_CLI_SHA256 = '<64 hexadecimal characters from the trusted receipt>'
-node --test test/integration/native_artifact_dispatch_test.js
+sh scripts/build.sh
 ```
 
+The build runs native artifact transport qualification when either variable is
+set and requires both values. It reports `spipe_native_artifact_dispatch=pass`
+after three passing cases with zero skips. With both variables unset, it reports
+that native transport was skipped and continues the normal checks.
+
+To run the same transport harness on its own, run
+`node --test test/integration/native_artifact_dispatch_test.js` with both inputs.
 Require three passes and zero skips. Missing inputs, a digest mismatch or
 an unexpected executable header fail before launch. Header checks cover
 Windows PE, Linux ELF and macOS Mach-O. The harness trusts the supplied digest,
