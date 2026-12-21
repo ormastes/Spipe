@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, existsSync, lstatSync, mkdirSync, readlinkSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,6 +23,8 @@ Commands:
   doc-link [host] [doc-root]
                        Create or update host .spipe/doc link.
   doctor [host]        Check module files and host link status.
+  artifact init|ensure|settle [args]
+                       Delegate to the host CLI configured in SPIPE_ARTIFACT_HOST.
   skill                Print the SPipe skill guide.
   release-guide        Print the protected software-release operator guide.
   release-capabilities Print release/session/candidate schemas and capabilities.
@@ -1536,9 +1539,37 @@ function commandFineTuneVerify(recordPath) {
   process.exitCode = failures === 0 ? 0 : 1;
 }
 
+function runArtifact(args) {
+  if (!["init", "ensure", "settle"].includes(args[0])) {
+    console.error("Usage: spipe artifact init|ensure|settle [args]");
+    return 2;
+  }
+  const host = process.env.SPIPE_ARTIFACT_HOST || "";
+  const windows = process.platform === "win32";
+  if (windows ? !/^[A-Za-z]:[\\/].*\.exe$/i.test(host) : !host.startsWith("/")) {
+    console.error("spipe: set SPIPE_ARTIFACT_HOST to the absolute path of the compiled host SPipe CLI");
+    return 3;
+  }
+  // A misconfigured host pointing back at this dispatcher must stop after one hop.
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if ((windows ? key.toUpperCase() : key) === "SPIPE_ARTIFACT_HOST") delete env[key];
+  }
+  const result = spawnSync(host, ["artifact", ...args], { env, stdio: "inherit", shell: false });
+  if (result.error) {
+    console.error("spipe: cannot start SPIPE_ARTIFACT_HOST:", result.error.message);
+    return 3;
+  }
+  if (result.signal) process.kill(process.pid, result.signal);
+  return result.status ?? 3;
+}
+
 const [command, ...args] = process.argv.slice(2);
 const arg = args[0];
 switch (command) {
+  case "artifact":
+    process.exitCode = runArtifact(args);
+    break;
   case undefined:
   case "--help":
   case "-h":

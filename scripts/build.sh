@@ -4,6 +4,27 @@ set -eu
 ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
+if [ "${SPIPE_NATIVE_CLI+x}${SPIPE_NATIVE_CLI_SHA256+x}" ]; then
+  if [ -z "${SPIPE_NATIVE_CLI:-}" ] || [ -z "${SPIPE_NATIVE_CLI_SHA256:-}" ]; then
+    echo "spipe_native_artifact_dispatch=fail (set both SPIPE_NATIVE_CLI and SPIPE_NATIVE_CLI_SHA256)" >&2
+    exit 2
+  fi
+  native_output=$(node --test --test-reporter=tap test/integration/native_artifact_dispatch_test.js 2>&1) || {
+    native_status=$?
+    printf '%s\n' "$native_output" >&2
+    echo "spipe_native_artifact_dispatch=fail" >&2
+    exit "$native_status"
+  }
+  printf '%s\n' "$native_output"
+  if ! printf '%s\n' "$native_output" | awk -f scripts/check-native-artifact-tap.awk; then
+    echo "spipe_native_artifact_dispatch=fail (expected three passes and zero skips)" >&2
+    exit 1
+  fi
+  echo "spipe_native_artifact_dispatch=pass"
+else
+  echo "spipe_native_artifact_dispatch=skip (native inputs unset)"
+fi
+
 required_paths="
 README.md
 LICENSE
@@ -137,6 +158,8 @@ node --check mcp/server.js >/dev/null
 node --check scripts/project-self-review-guidance.js >/dev/null
 node scripts/project-self-review-guidance.js --check >/dev/null
 node --test test/unit/plugin_guide_packaging_test.js
+node --test test/unit/artifact_dispatch_test.js
+sh test/unit/native_artifact_tap_test.sh
 canonical_version="$(node cli/spipe.js --version)"
 if git -C ../.. rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   git -C ../.. ls-files --stage examples/spipe | grep -q '^100'

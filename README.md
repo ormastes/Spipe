@@ -23,6 +23,54 @@ node mcp/server.js              # MCP server over stdio
 
 Installed as an npm package (`@simple-lang/spipe`), the binaries are `spipe` and `spipe-mcp`. Host-repo setup scripts: `scripts/setup-spipe-links.sh`, `scripts/setup-spipe-links.ps1`, `scripts/setup-spipe-workspace.mjs`.
 
+### Host artifact commands
+
+For `spipe artifact init`, `ensure`, or `settle`, set `SPIPE_ARTIFACT_HOST` to
+the absolute path of a trusted executable compiled from the Simple host's
+`src/app/spipe/main.spl`. On Windows use a drive-qualified `.exe` path.
+The host must support the requested operation. Run from the intended host
+workspace. The host owns all ledger access and initialization.
+
+The Node and Simple CLIs forward `artifact` and the remaining arguments
+unchanged, inherit the working directory and standard streams, and return
+the host's exit status. The child receives no `SPIPE_ARTIFACT_HOST` so a
+route back to the dispatcher cannot recurse. There is no host discovery or
+automatic build.
+
+Unknown artifact operations exit 2. An unset or malformed host path and
+launch errors detected by the dispatcher exit 3. The dispatcher passes
+through all numeric child exit statuses, including 127. On Unix the Simple
+runtime can also report 127 when an existing file cannot be executed.
+If you see 127, check the host's execute permissions and diagnostics.
+
+`node --test test/unit/artifact_dispatch_test.js` covers Node delegation.
+
+For native transport qualification, use the trusted admission receipt for
+the submodule executable compiled from `src/spipe_cli/main.spl`. Check the
+source revision and target in that receipt. Keep the binary immutable during
+the run. From the module root in PowerShell, substitute both receipt values.
+
+```powershell
+$env:SPIPE_NATIVE_CLI = '<absolute path to the admitted submodule spipe.exe>'
+$env:SPIPE_NATIVE_CLI_SHA256 = '<64 hexadecimal characters from the trusted receipt>'
+sh scripts/build.sh
+```
+
+The build runs native artifact transport qualification when either variable is
+set and requires both values. It reports `spipe_native_artifact_dispatch=pass`
+after three passing cases with zero skips. With both variables unset, it reports
+that native transport was skipped and continues the normal checks.
+
+To run the same transport harness on its own, run
+`node --test test/integration/native_artifact_dispatch_test.js` with both inputs.
+Require three passes and zero skips. Missing inputs, a digest mismatch or
+an unexpected executable header fail before launch. Header checks cover
+Windows PE, Linux ELF and macOS Mach-O. The harness trusts the supplied digest,
+so computing it from an unverified candidate defeats the admission check.
+This Node harness launches the executable directly and uses Node as a host
+probe in a temporary workspace. It does not exercise the host ledger or
+qualify the Simple parity suite.
+
 ## Host setup
 
 From a host repository with SPipe mounted at `.spipe/spipe`:
