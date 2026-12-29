@@ -37,6 +37,9 @@ Private/local knowledge and runtime live under `{home}/spipe`;
 - [SPipe skill](../plugin/skills/spipe/SKILL.md) — executable SPipe specs and
   review-admission rules; see the [Simple native test workflow](../wiki/simple_native_test_binaries.md)
   for existing compiled-runner and listing behavior.
+- [App store publishing](../plugin/skills/app-store-publish/SKILL.md) — developer
+  registration, signing, checks and staged release for the Google, Apple,
+  Microsoft and other stores.
 - [SPipe loop](../plugin/skills/spipe-loop/SKILL.md) — finite failure collection,
   parallel repair and truthful diagnostic continuation.
 - [Agent/plugin bootstrap](../docs/PLUGIN_AGENT_BOOTSTRAP.md) — Claude,

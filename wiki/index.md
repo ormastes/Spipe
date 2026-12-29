@@ -44,6 +44,8 @@ Private/local knowledge and runtime live under `{home}/spipe`;
   — ownership-aware workspace and LLM-wiki design.
 - [Release task naming](release_naming.md) — stable release-task names;
   failed retries append `_N` to the full version (`1.0.0-rc.1_1`, `1.0.0-rc.1_2`), never re-number the release.
+- [App store publishing](app_store_publishing.md) — Google, Apple, Microsoft and
+  other store accounts, fees, verification, test tracks and deadlines, with links.
 
 `doc/00_llm_process/knowledge/` remains normative documentation about the
 knowledge system. Its contents are classified individually before any migration.

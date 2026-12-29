@@ -48,6 +48,7 @@ doc/00_llm_process/knowledge/local_ownership_setup.md
 doc/00_llm_process/skill_command/skills/pipe/knowledge_ownership/skill.md
 .claude/skills/spipe.md
 .claude/skills/software-release.md
+.claude/skills/app-store-publish.md
 .claude/skills/release.md
 .claude/skills/sync.md
 .claude/skills/lib/worktree.md
@@ -59,10 +60,12 @@ doc/00_llm_process/skill_command/skills/pipe/knowledge_ownership/skill.md
 .codex/skills/dev/SKILL.md
 .codex/skills/sp_dev/SKILL.md
 .codex/skills/software-release/SKILL.md
+.codex/skills/app-store-publish/SKILL.md
 .codex/skills/release/SKILL.md
 .codex/skills/sync/SKILL.md
 .gemini/commands/dev.toml
 .gemini/commands/sp_dev.toml
+.gemini/commands/app-store-publish.toml
 .gemini/commands/release.toml
 .gemini/commands/sync.toml
 .github/workflows/build.yml
@@ -99,11 +102,13 @@ plugin/LICENSE
 plugin/release/version.sdn
 plugin/manifest.sdn
 plugin/skills/software-release/SKILL.md
+plugin/skills/app-store-publish/SKILL.md
 plugin/skills/release/SKILL.md
 plugin/skills/sync/SKILL.md
 plugin/skills/spipe/SKILL.md
 plugin/skills/spipe-loop/SKILL.md
 plugin/wiki/simple_native_test_binaries.md
+plugin/wiki/app_store_publishing.md
 plugin/wiki/build_debug_continuation.md
 test/unit/plugin_guide_packaging_test.js
 plugin/skills/sstack/SKILL.md

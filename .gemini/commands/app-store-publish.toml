@@ -1,0 +1,8 @@
+description = "Register developer accounts and publish apps in the Google, Apple, Microsoft and other stores."
+prompt = """
+Read and follow `plugin/skills/app-store-publish/SKILL.md` in the SPipe checkout
+(in a host project: `.spipe/spipe/plugin/skills/app-store-publish/SKILL.md`) and
+the store facts in `wiki/app_store_publishing.md`. The owner alone enters
+credentials, documents, payments and legal answers. Ask before the first upload,
+before review submission and before public release.
+"""

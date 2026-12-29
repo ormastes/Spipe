@@ -6,7 +6,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const guides = ["simple_native_test_binaries.md", "build_debug_continuation.md"];
+const guides = ["simple_native_test_binaries.md", "build_debug_continuation.md", "app_store_publishing.md"];
 
 test("packaged wiki guides match canonical sources with plugin-local backlinks", () => {
   for (const name of guides) {
@@ -22,7 +22,7 @@ test("skill and guide links stay inside a standalone installed version directory
   try {
     cpSync(join(root,"plugin"),version,{recursive:true});
     const installed = realpathSync(version);
-    const pages = ["skills/spipe/SKILL.md","skills/spipe-loop/SKILL.md",...guides.map(name => "wiki/"+name)];
+    const pages = ["skills/spipe/SKILL.md","skills/spipe-loop/SKILL.md","skills/app-store-publish/SKILL.md",...guides.map(name => "wiki/"+name)];
     let checked = 0;
     for (const page of pages) {
       const absolute = join(installed,page);
@@ -36,7 +36,7 @@ test("skill and guide links stay inside a standalone installed version directory
         checked += 1;
       }
     }
-    assert.equal(checked,7);
+    assert.equal(checked,9);
   } finally {
     rmSync(temporary,{recursive:true,force:true});
   }
