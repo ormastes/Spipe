@@ -1,6 +1,6 @@
 ---
 name: developer-account
-description: Prepare, recover or verify publisher accounts and local signing access for Apple, Google Play, Microsoft Store, Ubuntu and Simple Package Manager. Use for onboarding before an upload. Use app-store-publish for the release itself.
+description: Prepare, recover or verify publisher accounts and local signing access for Apple, Google Play, Microsoft Store, Ubuntu and Simple Package Manager. Use for onboarding, Android Developer Console closure, and Google Play signup. Use app-store-publish for the release itself.
 ---
 
 # Prepare developer accounts
@@ -36,6 +36,14 @@ Resume after the owner confirms the result without sending account details.
 Get explicit owner agreement before reserving a new name or binding an app
 identifier. Leave a pending review pending. A login alone proves neither
 membership nor upload permission.
+
+## Choose the Android console
+
+1. Confirm the destination before registration. Use [Play Console signup](https://play.google.com/console/signup) for internal testing, store releases, or both Play and direct distribution. [Android Developer Console](https://developer.android.com/developer-verification/guides) handles verification and package registration for distribution outside Play. Its verification email does not establish Play access.
+2. Check the Google Play account history guidance in the store facts above before paying. Confirm the selected Google account on the signup screen even when a link suggests an email. If the browser cannot show the account, ask the owner to check it locally. Avoid private identifiers in screenshots or logs.
+3. Confirm personal or organization enrollment. Fill only verified fields. Ask the owner to supply declarations about prior accounts and experience. Record signup, identity verification, device verification, and release permissions separately.
+4. If the owner requests Android Developer Console closure, follow [Google's closure instructions](https://support.google.com/android-developer-console/answer/16641416) and use the [support form](https://support.google.com/android-developer-console/contact/developer_verification_issue). Check for registered packages and flag any distribution impact first. Select the existing account and Other when applicable. Match the owner email, developer account ID, and payments profile ID to that account. Include the registration fee transaction reference in the description. Keep the profile ID and transaction reference distinct.
+5. Limit the request to the specified console. Ask about refund eligibility only when requested. Track the support receipt, confirmed closure, and refund separately. Never require closure as a prerequisite for Play signup.
 
 ## Keep credentials local
 

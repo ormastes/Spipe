@@ -21,7 +21,8 @@ Start Microsoft registration at `storedeveloper.microsoft.com` to get the free f
 
 ## Google Play
 
-- **Terminated account.** Accounts related to a terminated one are suspended and
+- **Inactive account.** Check the [closure notice](https://support.google.com/googleplay/android-developer/answer/11605267) and latest support reply. If Google permits re-enrollment, follow the instructions for that case. Use another email only when authorized. Resolve ambiguous notices with [Play support](https://support.google.com/googleplay/android-developer/gethelp) before paying.
+- **Policy termination.** Accounts related to a terminated one are suspended and
   [new ones are closed without a refund](https://support.google.com/googleplay/android-developer/answer/9023898).
   Appeal first; do not pay for a replacement. "Closed for inactivity" and "cannot
   sign in to the Google account" are different cases: get the exact message.
