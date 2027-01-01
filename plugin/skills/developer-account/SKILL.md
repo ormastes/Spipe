@@ -72,6 +72,32 @@ Shared handovers may say "Play enrollment pending owner verification" and
 give the next action. Omit identifiers, private links, screenshots, raw error
 messages and local file locations. Apply this rule to issues and PRs too.
 
+## After Google Play registration
+
+Read the owner's local Play status note, if available, before resuming.
+On macOS the optional note is under the user's Application Support directory
+at `SPipe/developer-account/google-play.sdn`. Keep it outside version control.
+Record only non-sensitive observations with their date and source. Never
+include private identifiers, contact or payment details, credentials, codes,
+documents or receipts. Treat missing observations as unknown. The current
+Console dashboard takes precedence over a prior observation.
+
+- Separate registration and fee completion from verification, developer name
+  review, app creation and release access. Resume outstanding actions without
+  repeating signup or payment. A temporary public name can differ from the
+  requested developer name and the app title.
+- Have the owner complete [identity and contact checks](https://support.google.com/googleplay/android-developer/answer/10841920)
+  directly in Console. Respect the order and prerequisites shown there.
+- Leave the [trader declaration](https://support.google.com/googleplay/android-developer/answer/17594752)
+  to the owner. Personal enrollment, hobby use and lack of earnings do not
+  decide the answer. Signup responses do not replace app content declarations.
+- For [personal account device verification](https://support.google.com/googleplay/android-developer/answer/14316361),
+  use the owner profile in the Play Console mobile app on a real, non-rooted
+  Android 10 or newer device. An emulator test does not satisfy this check.
+- Recheck outstanding actions and app permissions before release work.
+  Keep the [closed test for production access](https://support.google.com/googleplay/android-developer/answer/14151465)
+  separate from the first internal test. Obtain separate upload authorization.
+
 ## Keep credentials local
 
 Use a private, unsynced directory outside all repositories with owner-only
