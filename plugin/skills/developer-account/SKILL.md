@@ -45,6 +45,33 @@ membership nor upload permission.
 4. If the owner requests Android Developer Console closure, follow [Google's closure instructions](https://support.google.com/android-developer-console/answer/16641416) and use the [support form](https://support.google.com/android-developer-console/contact/developer_verification_issue). Check for registered packages and flag any distribution impact first. Select the existing account and Other when applicable. Match the owner email, developer account ID, and payments profile ID to that account. Include the registration fee transaction reference in the description. Keep the profile ID and transaction reference distinct.
 5. Limit the request to the specified console. Ask about refund eligibility only when requested. Track the support receipt, confirmed closure, and refund separately. Never require closure as a prerequisite for Play signup.
 
+## Resume Play enrollment privately
+
+A disabled Google login alone does not establish why Play access ended.
+For an inactivity closure, follow the latest Play support instructions about
+using a different email. If the notice indicates policy termination, stop
+and appeal. If the reason is unclear or notices conflict, ask Play support
+to clarify before registering or paying.
+
+Open the plain signup link above. Even if the owner previously supplied an
+email, leave it out of URLs, tool inputs and shared notes. Let the owner select
+the intended profile locally and complete sign-in and two-step verification.
+Ask only which screen or enrollment state appeared. If a developer profile
+already exists, check its status before starting another registration or
+paying again. Resume an incomplete application where available.
+
+Keep the account mapping, contact details, support correspondence, payment
+references and verification receipts on the owner's device only. Prefer
+leaving documents in the provider portal over downloading extra copies.
+If a local record is needed, have the owner create it as described below.
+Check that sync and cloud backup are disabled for that location first.
+If privacy cannot be confirmed, save nothing. Never use a repository,
+including ignored files, for these records.
+
+Shared handovers may say "Play enrollment pending owner verification" and
+give the next action. Omit identifiers, private links, screenshots, raw error
+messages and local file locations. Apply this rule to issues and PRs too.
+
 ## Keep credentials local
 
 Use a private, unsynced directory outside all repositories with owner-only

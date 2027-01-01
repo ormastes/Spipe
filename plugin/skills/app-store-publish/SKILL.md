@@ -25,8 +25,10 @@ public release. Approval of one is not approval of the next.
 
 ## 1. Account
 
-1. Ask which accounts exist. Recover before creating.
-2. Get the exact message for a blocked account. If a Play developer account was
+1. Follow [developer-account](../developer-account/SKILL.md) for signup and
+   local-only handling of account records. Ask for access status only.
+   Recover before creating.
+2. Have the owner check the exact notice privately and report the category. If a Play developer account was
    *terminated*, appeal; do not open or pay for another one.
 3. Settle before paying: individual or organization, the public developer name,
    country, and free or paid app.
