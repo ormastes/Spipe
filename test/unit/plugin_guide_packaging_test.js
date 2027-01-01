@@ -36,7 +36,9 @@ test("skill and guide links stay inside a standalone installed version directory
         checked += 1;
       }
     }
-    assert.equal(checked,11);
+    assert.equal(checked,12);
+    assert.match(readFileSync(join(installed,"skills/app-store-publish/SKILL.md"),"utf8"),
+      /\]\(\.\.\/developer-account\/SKILL\.md\)/);
   } finally {
     rmSync(temporary,{recursive:true,force:true});
   }
