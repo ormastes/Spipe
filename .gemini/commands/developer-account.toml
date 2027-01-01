@@ -1,0 +1,7 @@
+description = "Prepare private developer account access before publishing."
+prompt = """
+Read plugin/skills/developer-account/SKILL.md in the SPipe checkout
+(or .spipe/spipe/plugin/skills/developer-account/SKILL.md in a host project).
+Keep credentials and keys local. Leave identity, payments and agreements to
+the owner. Report access and signing readiness without uploading.
+"""

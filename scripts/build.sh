@@ -49,6 +49,7 @@ doc/00_llm_process/skill_command/skills/pipe/knowledge_ownership/skill.md
 .claude/skills/spipe.md
 .claude/skills/software-release.md
 .claude/skills/app-store-publish.md
+.claude/skills/developer-account.md
 .claude/skills/release.md
 .claude/skills/sync.md
 .claude/skills/lib/worktree.md
@@ -61,11 +62,13 @@ doc/00_llm_process/skill_command/skills/pipe/knowledge_ownership/skill.md
 .codex/skills/sp_dev/SKILL.md
 .codex/skills/software-release/SKILL.md
 .codex/skills/app-store-publish/SKILL.md
+.codex/skills/developer-account/SKILL.md
 .codex/skills/release/SKILL.md
 .codex/skills/sync/SKILL.md
 .gemini/commands/dev.toml
 .gemini/commands/sp_dev.toml
 .gemini/commands/app-store-publish.toml
+.gemini/commands/developer-account.toml
 .gemini/commands/release.toml
 .gemini/commands/sync.toml
 .github/workflows/build.yml
@@ -103,6 +106,7 @@ plugin/release/version.sdn
 plugin/manifest.sdn
 plugin/skills/software-release/SKILL.md
 plugin/skills/app-store-publish/SKILL.md
+plugin/skills/developer-account/SKILL.md
 plugin/skills/release/SKILL.md
 plugin/skills/sync/SKILL.md
 plugin/skills/spipe/SKILL.md

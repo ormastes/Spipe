@@ -1,0 +1,4 @@
+interface:
+  display_name: "Developer Account Setup"
+  short_description: "Prepare publisher accounts and private local credentials"
+  default_prompt: "Use $developer-account to check publisher access and guide enrollment."
